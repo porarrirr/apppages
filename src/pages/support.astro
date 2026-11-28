@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import { supportEmail } from '../site';
+
+const faq = [
+  { question: 'どの端末・OS で使えますか？', answer: 'iOS 18 以降の iPhone、iPadOS 18 以降の iPad、macOS 15 以降の Mac に対応しています。AR 表示は対応端末で利用できます。' },
+  { question: '手元にモデルがなくても試せますか？', answer: 'ホームで立方体、球、円柱、円錐のサンプルを開けます。モデルを回転させて、測定や断面表示を試せます。' },
+  { question: 'モデルを開くとテクスチャが表示されません。', answer: 'OBJ の MTL や画像、glTF の外部バッファや画像が、モデルと一緒に参照できる場所にあるか確認してください。関連ファイルをまとめた ZIP からも開けます。' },
+  { question: '書き出し後に寸法や見た目が変わります。', answer: '元モデルの座標単位と書き出し先の形式を確認してください。形式によって対応する材質や頂点属性が異なります。書き出し時の属性に関する表示や、再読み込み後の照合を確認できます。' },
+  { question: '削除したプロジェクトを復元できますか？', answer: 'アプリ内のゴミ箱に残っているプロジェクトは復元できます。ゴミ箱を空にして完全に削除した場合は、別途書き出しておいたプロジェクトのコピーがあれば読み込めます。' },
+];
+---
+<Site title="サポート" description="Mesh Toolkit の対応環境、ファイルの読み込みと変換、プロジェクトの復元、お問い合わせ窓口。">
+  <div class="shell py-12 sm:py-18">
+    <h1 class="page-title">サポート</h1>
+    <p class="body-copy mt-4">モデルの読み込みや書き出し、プロジェクト管理でお困りのときはこちらをご確認ください。</p>
+    <div class="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <section aria-labelledby="faq-title" class="min-w-0">
+        <h2 id="faq-title" class="mb-4 text-xl font-bold">よくある質問</h2>
+        <div class="divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+          {faq.map(({ question, answer }) => (
+            <details class="group px-5 sm:px-6">
+              <summary class="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold marker:hidden hover:text-steel [&::-webkit-details-marker]:hidden">
+                {question}
+                <span aria-hidden="true" class="text-lg font-normal text-steel group-open:hidden">+</span>
+                <span aria-hidden="true" class="hidden text-lg font-normal text-steel group-open:inline">−</span>
+              </summary>
+              <p class="body-copy pb-5">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="contact" class="rounded-lg border border-line bg-white p-6" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="text-xl font-bold">お問い合わせ</h2>
+        <p class="body-copy mt-3">不具合や機能について、メールでお問い合わせいただけます。状況が分かる範囲で以下の情報を添えてください。</p>
+        <ul class="body-copy mt-3 list-disc space-y-1 pl-5">
+          <li>端末名、OS、アプリのバージョン</li>
+          <li>ファイル形式と操作手順</li>
+          <li>エラーメッセージや実際の表示</li>
+        </ul>
+        <a class="text-link mt-5 inline-block break-all" href={`mailto:${supportEmail}?subject=Mesh%20Toolkit%20Support`}>{supportEmail}</a>
+      </section>
+    </div>
+  </div>
+</Site>

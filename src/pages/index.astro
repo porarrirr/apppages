@@ -1,0 +1,80 @@
+---
+import Site from '../layouts/Site.astro';
+import { name, appStoreUrl, sitePath } from '../site';
+
+const workflows = [
+  { category: 'INSPECTION', title: '寸法測定と形状比較', body: '頂点・エッジ・面にスナップして距離や角度を測定できます。断面の閉輪郭や、基準モデルとの形状差も確認できます。', details: 'スナップ測定 / 断面 / 誤差ヒートマップ' },
+  { category: 'REPAIR', title: 'メッシュ診断と修復', body: '開境界、重複面、自己交差を検出できます。頂点の統合や平面境界の充填を行い、目標の三角形数に合わせて簡略化できます。', details: '形状診断 / 頂点の統合 / 簡略化' },
+  { category: 'CONVERSION', title: '形式変換と一括処理', body: 'メッシュ、点群、CAD を読み込めます。変換、法線の再計算、テクスチャの縮小を組み合わせて、複数のファイルを一括処理できます。', details: '形式変換 / 法線の再計算 / テクスチャ圧縮' },
+];
+const formatGroups = [
+  { name: 'メッシュ・3D シーン', formats: 'STL, OBJ, 3MF, GLB / glTF, USD / USDZ', detail: '3D プリント用メッシュやマテリアル付きシーンなど。' },
+  { name: '点群', formats: 'PLY, PCD, XYZ, XYZRGB, PTS, CSV', detail: '点群のフィルタリングや間引きに対応。' },
+  { name: 'CAD', formats: 'STEP / STP, IGES / IGS', detail: 'B-Rep の面積・体積を確認し、指定精度でメッシュ化。' },
+];
+---
+<Site title={name} description="Mesh Toolkit は iPhone、iPad、Mac に対応したオフラインの 3D モデル検査・修復・変換アプリです。">
+  <section class="bg-[#111821] text-white">
+    <div class="shell grid items-center gap-y-10 pt-15 pb-10 sm:pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8 lg:py-17">
+      <div class="relative z-1">
+        <p class="mb-6 font-mono text-xs font-semibold tracking-[.18em] text-[#8dcced]">iPhone / iPad / Mac</p>
+        <h1 class="text-[clamp(2.85rem,6.6vw,6rem)] leading-[.96] font-bold tracking-[-.075em]">Mesh Toolkit</h1>
+        <p class="mt-6 text-[clamp(1.15rem,2.25vw,1.63rem)] leading-snug font-semibold tracking-tight">3D モデルの検査・修復・変換</p>
+        <p class="mt-4 max-w-[33rem] text-sm leading-[1.9] text-[#b3c0d0] sm:text-base">メッシュ、点群、CAD の形状を計測し、修復や形式変換を行えるアプリです。モデルの処理はすべて端末上で行います。</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          {appStoreUrl
+            ? <a class="button button-primary" href={appStoreUrl}>App Store で見る <span aria-hidden="true">↗</span></a>
+            : <a href="#workflows" class="button border-[#7ac7f1] bg-[#7ac7f1] text-[#101924] hover:bg-[#bae7ff]">主な機能 <span aria-hidden="true">↓</span></a>}
+          <a href="#formats" class="button border-[#46576b] text-[#eff6fc] hover:border-[#8dcced]">対応形式</a>
+        </div>
+      </div>
+      <figure class="min-w-0">
+        <img src={sitePath('impeller.webp')} alt="曲面の羽根を備えた金属製インペラーの 3D レンダリング" width="1400" height="1100" fetchpriority="high" class="w-full rounded-sm border border-[#293646]" />
+        <figcaption class="mt-3 text-right text-xs text-[#9fadc0]">インペラーの 3D モデル例</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="workflows" class="scroll-mt-8 border-b border-line bg-white">
+    <div class="shell py-14 sm:py-20">
+      <h2 class="text-[clamp(1.8rem,4vw,3.15rem)] leading-tight font-bold tracking-tight">主な機能</h2>
+      <div class="mt-8 grid border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
+        {workflows.map(({ category, title, body, details }) => (
+          <article class="grid content-start gap-3 border-b border-line py-6 last:border-b-0 md:border-b-0 md:px-7 md:py-8 md:first:pl-0 md:last:pr-0">
+            <p class="label" aria-hidden="true">{category}</p>
+            <h3 class="text-xl font-bold tracking-tight">{title}</h3>
+            <p class="body-copy">{body}</p>
+            <p class="mt-2 text-xs font-semibold leading-relaxed text-muted">{details}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="shell grid scroll-mt-8 gap-7 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
+    <div>
+      <h2 class="text-[clamp(1.8rem,4vw,3.15rem)] leading-tight font-bold tracking-tight">対応形式</h2>
+      <p class="body-copy mt-4">形式によって読み込みと書き出しで扱える属性が異なります。</p>
+    </div>
+    <dl class="divide-y divide-line border-y border-line">
+      {formatGroups.map(({ name, formats, detail }) => (
+        <div class="grid gap-2 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+          <dt class="text-sm font-bold">{name}</dt>
+          <dd class="min-w-0">
+            <p class="font-mono text-sm font-semibold leading-relaxed text-steel">{formats}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{detail}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="border-t border-line bg-white">
+    <div class="shell flex flex-wrap items-center justify-between gap-5 py-7">
+      <div>
+        <h2 class="text-sm font-bold">対応環境</h2>
+        <p class="mt-1 text-sm leading-relaxed text-muted">iOS 18 以降 / iPadOS 18 以降 / macOS 15 以降</p>
+      </div>
+      <a class="text-link text-sm" href={sitePath('support/')}>使い方とサポート</a>
+    </div>
+  </section>
+</Site>

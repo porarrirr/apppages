@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #171e29;
+  --color-muted: #4c5b70;
+  --color-steel: #0a72b8;
+  --color-panel: #f5f6f7;
+  --color-line: #dbe2eb;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-panel font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid #0a72b8; outline-offset: 5px; }
+  ::selection { background: #d1ecff; color: #17202a; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[83rem] px-5 sm:px-8 lg:px-12; }
+  .label { @apply font-mono text-xs font-semibold tracking-[.16em] text-steel; }
+  .button { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-md border px-5 py-3 text-sm font-semibold transition-colors; }
+  .button-primary { @apply border-steel bg-steel text-white hover:border-[#07598f] hover:bg-[#07598f]; }
+  .button-secondary { @apply border-line bg-white text-ink hover:border-steel hover:text-steel; }
+  .page-title { @apply text-[clamp(2rem,5vw,4rem)] leading-[1.18] font-bold tracking-tight; }
+  .body-copy { @apply text-[.95rem] leading-[1.95] text-muted; }
+  .text-link { @apply font-semibold text-steel underline decoration-steel/40 underline-offset-4 hover:decoration-steel; }
+  .format-tag { @apply rounded border border-line bg-white px-2.5 py-1 font-mono text-xs font-semibold text-muted; }
+}

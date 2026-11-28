@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import { supportEmail } from '../site';
+
+const sections = [
+  { id: 'collection', title: 'アプリによるデータの収集', body: 'Mesh Toolkit は、アカウントの作成を求めず、アプリの利用状況を開発者のサーバーに送信しません。広告、トラッキング、利用状況の分析、アプリ独自のクラッシュ報告サービスは使用しません。' },
+  { id: 'files', title: 'ファイルとプロジェクトの保存', body: '選択したモデルと関連ファイルは端末上で処理されます。プロジェクト、編集履歴、バックアップ、設定、一括処理キューは機能の提供に必要な範囲で端末に保存されます。ユーザーがクラウド上の保存先を選択した場合や、端末のバックアップ機能を有効にしている場合は、該当するサービスの設定とポリシーに従ってデータが扱われます。' },
+  { id: 'camera', title: 'カメラへのアクセス', body: '対応端末で AR 機能を使う場合、周囲の空間にモデルを配置するためにカメラへのアクセスを求めます。カメラ映像を開発者に送信することはありません。カメラへのアクセスは端末の設定から変更できます。' },
+  { id: 'sharing', title: '書き出しと共有', body: 'ファイルを書き出したり共有したりする場合は、ユーザーが保存先や共有先を選択します。選択した共有先でのファイルの取り扱いには、そのサービスの設定とポリシーが適用されます。' },
+  { id: 'deletion', title: '保存期間と削除', body: '端末内のプロジェクトは、アプリ内のゴミ箱に移動し、ゴミ箱を空にすると完全に削除できます。別の場所に書き出したコピーや OS・外部サービスのバックアップは、該当する保存先で管理してください。' },
+  { id: 'website', title: 'このウェブサイト', body: 'このサイトは、広告やアクセス解析用の Cookie を設定するコードを使用していません。配信事業者は、配信やセキュリティのために IP アドレスなどの接続情報を処理する場合があります。' },
+];
+---
+<Site title="プライバシーポリシー" description="Mesh Toolkit におけるモデルファイル、ローカル保存、カメラの利用、お問い合わせ時の情報の取り扱い。">
+  <div class="shell py-12 sm:py-18">
+    <h1 class="page-title">プライバシーポリシー</h1>
+    <p class="body-copy mt-4 max-w-2xl">Mesh Toolkit のアプリと製品サイトにおける情報の取り扱いを説明します。</p>
+    <div class="mt-9 grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-9">
+      <nav aria-label="ポリシーの目次" class="rounded-lg border border-line bg-white p-5 lg:sticky lg:top-6">
+        <h2 class="mb-3 text-sm font-bold">目次</h2>
+        <ul class="space-y-2.5 text-sm text-muted">
+          {sections.map(({ id, title }) => <li><a class="hover:text-steel hover:underline" href={`#${id}`}>{title}</a></li>)}
+          <li><a class="hover:text-steel hover:underline" href="#contact">お問い合わせと改定</a></li>
+        </ul>
+      </nav>
+      <article class="divide-y divide-line rounded-lg border border-line bg-white px-5 sm:px-8">
+        {sections.map(({ id, title, body }) => (
+          <section id={id} class="scroll-mt-4 py-6">
+            <h2 class="text-lg font-bold">{title}</h2>
+            <p class="body-copy mt-2">{body}</p>
+          </section>
+        ))}
+        <section id="contact" class="scroll-mt-4 py-6">
+          <h2 class="text-lg font-bold">お問い合わせと改定</h2>
+          <p class="body-copy mt-2">メールでお問い合わせいただくと、送信元アドレス、メール本文、添付ファイルなどを受け取ります。これらは回答や不具合の調査のために利用し、対応に必要な期間保管します。法令に基づく場合を除き、問い合わせ情報を第三者に提供しません。</p>
+          <p class="body-copy mt-3">問い合わせ情報の削除依頼やプライバシーに関するご質問は <a class="text-link break-all" href={`mailto:${supportEmail}`}>{supportEmail}</a> までご連絡ください。ポリシーを改定する場合は、このページに掲載します。</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</Site>
